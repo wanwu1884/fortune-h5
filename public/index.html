@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="知命 · 东方命理体验：基于传统八字文化的排盘、文字解读与卡片生成，仅供娱乐。">
+  <meta name="theme-color" content="#0a0c18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="知命">
+  <title>知命 · 东方命理体验</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="hero">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">知<br>命</span>
+        <span class="brand-name">知命 · 东方命理体验</span>
+      </div>
+      <h1>推演一纸命盘<br><em>照见当下心境</em></h1>
+      <p class="sub">以传统八字文化为底本的娱乐体验。输入生辰，生成命盘、文字解读与可保存的图卡。</p>
+      <div class="pwa-install" id="pwaInstall" hidden>
+        <button class="ghost-btn" id="installBtn" type="button" hidden>安装到手机</button>
+        <p class="pwa-hint" id="installHint" hidden></p>
+      </div>
+    </header>
+
+    <section class="panel form-panel" id="formPanel" aria-labelledby="formTitle">
+      <div class="panel-head">
+        <h2 id="formTitle">生辰信息</h2>
+        <span class="tiny">约 1 分钟生成 · 仅供娱乐</span>
+      </div>
+
+      <form id="birthForm" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="name">称呼 <span class="opt">选填</span></label>
+          <input id="name" name="name" type="text" maxlength="12" placeholder="留空则以「有缘人」相称" />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <span class="label">性别</span>
+            <div class="segmented" role="radiogroup" aria-label="性别">
+              <label><input type="radio" name="gender" value="male" checked><span>乾造 · 男</span></label>
+              <label><input type="radio" name="gender" value="female"><span>坤造 · 女</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">历法</span>
+            <div class="segmented" role="radiogroup" aria-label="历法">
+              <label><input type="radio" name="calendar" value="solar" checked><span>公历</span></label>
+              <label><input type="radio" name="calendar" value="lunar"><span>农历</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">出生日期</span>
+          <div class="date-row">
+            <select id="year" name="year" aria-label="出生年份"></select>
+            <select id="month" name="month" aria-label="出生月份"></select>
+            <select id="day" name="day" aria-label="出生日期"></select>
+          </div>
+          <div class="date-extra">
+            <label class="check" id="leapWrap" hidden>
+              <input type="checkbox" id="leap" name="leap">
+              <span>闰月</span>
+            </label>
+            <span class="hint" id="calendarHint">公历日期</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="time">出生时间</label>
+            <input id="time" name="time" type="time" value="12:00" step="60" />
+          </div>
+          <div class="field field-check">
+            <span class="label">时辰</span>
+            <label class="check">
+              <input type="checkbox" id="timeUnknown" name="timeUnknown">
+              <span>时辰未知（只排年月日）</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="city">出生地 <span class="opt">用于真太阳时校正，可选</span></label>
+          <select id="city" name="city">
+            <option value="">不校正（按北京时间）</option>
+            <option>北京</option><option>上海</option><option>广州</option><option>深圳</option>
+            <option>杭州</option><option>南京</option><option>成都</option><option>重庆</option>
+            <option>武汉</option><option>西安</option><option>天津</option><option>沈阳</option>
+            <option>哈尔滨</option><option>昆明</option><option>乌鲁木齐</option><option>拉萨</option>
+            <option>福州</option><option>厦门</option><option>台北</option><option>香港</option>
+            <option>长沙</option><option>郑州</option><option>济南</option><option>石家庄</option>
+            <option>太原</option><option>兰州</option><option>南宁</option><option>海口</option>
+            <option>贵阳</option><option>南昌</option><option>合肥</option><option>青岛</option>
+            <option>大连</option>
+          </select>
+        </div>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+
+        <button class="primary-btn" id="submitBtn" type="submit">
+          <span class="btn-glyph" aria-hidden="true">卦</span>
+          <span class="btn-text">开始推演</span>
+        </button>
+        <p class="form-note">出生信息只用于本次计算，不写入数据库。内容仅供传统文化娱乐参考。</p>
+      </form>
+    </section>
+
+    <section class="result hidden" id="result" aria-live="polite">
+      <div class="result-head">
+        <div>
+          <p class="eyebrow">推演结果</p>
+          <h2 id="resultTitle">命盘</h2>
+        </div>
+        <button class="ghost-btn" id="resetBtn" type="button">重新推演</button>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="chart-meta">
+          <div class="meta-main">
+            <span class="day-master" id="dayMasterChip">乙木</span>
+            <span class="meta-name" id="metaName">有缘人</span>
+          </div>
+          <div class="meta-birth" id="metaBirth"></div>
+        </div>
+
+        <div class="pillars" id="pillars"></div>
+
+        <div class="info-chips" id="infoChips"></div>
+
+        <div class="elements-block">
+          <div class="block-title">五行分布 <span class="tiny">天干地支本气计数，不含藏干</span></div>
+          <div class="elements" id="elements"></div>
+        </div>
+
+        <p class="correction-note" id="correctionNote" hidden></p>
+      </div>
+
+      <div class="panel reading-panel">
+        <div class="block-title-row">
+          <div class="block-title">命理解读</div>
+          <span class="engine-badge" id="engineBadge">本地规则引擎</span>
+        </div>
+        <div class="reading-text" id="readingText"></div>
+      </div>
+
+      <div class="panel images-panel">
+        <div class="block-title-row">
+          <div class="block-title">命理图卡</div>
+          <span class="tiny">长按或点按钮保存</span>
+        </div>
+        <div class="image-grid">
+          <figure class="image-card">
+            <canvas id="pillarCanvas" class="card-canvas" width="1080" height="1440" aria-label="八字命盘图"></canvas>
+            <figcaption>
+              <span>八字命盘</span>
+              <button class="download-btn" type="button" data-download="pillar">保存图片</button>
+            </figcaption>
+          </figure>
+          <figure class="image-card">
+            <canvas id="elementCanvas" class="card-canvas" width="1080" height="1440" aria-label="五行能量图"></canvas>
+            <figcaption>
+              <span>五行能量</span>
+              <button class="download-btn" type="button" data-download="element">保存图片</button>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <button class="ghost-btn reset-bottom" id="resetBottom" type="button">再算一次</button>
+    </section>
+
+    <footer class="foot">
+      <p>本页依据传统八字文化中的简化规则生成内容，仅供娱乐与文化交流。</p>
+      <p>不构成医疗、投资、法律、婚姻等任何专业建议。AI 辅助生成内容已作标识。</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
