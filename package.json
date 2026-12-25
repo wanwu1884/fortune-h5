@@ -1,0 +1,26 @@
+{
+  "name": "fortune-h5",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "知命 · 东方命理体验 H5（八字排盘 + 文字解读 + 模板图片）",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/check.mjs && node test/static.mjs && node test/pwa.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "test:integration": "node test/integration.mjs",
+    "test:dom": "node test/dom-smoke.mjs",
+    "test:cards": "node test/render-cards.mjs && node test/card-layout.mjs"
+  },
+  "dependencies": {
+    "lunar-javascript": "^1.7.9"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@napi-rs/canvas-win32-x64-msvc": "^1.2.1",
+    "jsdom": "^31.3.0"
+  }
+}
