@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: fortune-h5
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: LLM_PROVIDER
+        value: opencode
+      - key: OPENCODE_GO_API_KEY
+        sync: false
