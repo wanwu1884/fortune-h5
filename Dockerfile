@@ -2,7 +2,7 @@ FROM node:22-slim
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json ./
-RUN npm install --omit=dev --no-audit --no-fund
+RUN npm pkg delete devDependencies && npm install --omit=dev --no-audit --no-fund
 COPY server.mjs ./
 COPY lib ./lib
 COPY public ./public
